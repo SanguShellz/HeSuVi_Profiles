@@ -36,7 +36,7 @@ Both versions are hosted on this repository's [Releases](https://github.com/Sang
 - All **Dolby Atmos for Headphones** settings, with no EQ (all presets from version 3.14.16, even those that use dynamic processing)
 - **DTS Headphone:X** Balanced and Spacious modes, with no EQ (all default presets)
 - **DTS:X Ultra** (now called DTS Virtual:X for speakers)
-- The [LoudMax plugin](https://loudmax.blogspot.com/)
+- The [LoudMax plugin](https://loudmax.blogspot.com/), in the `VSTPlugins` folder
 - Per-file volume adjustment settings, which can be modified to taste
 - DTS profiles with "Dolby Volume" that keep the original channel setup of the DTS app (these are very low in volume, as in the original app)
 - "Fixed" centered DTS files, for cases where the left/right channels sound off
@@ -54,41 +54,61 @@ Both versions are hosted on this repository's [Releases](https://github.com/Sang
 4. Install EqualizerAPO-XT.
 5. Install Peace Equalizer.
 6. Install HeSuVi (it will install to the EqualizerAPO-XT location).
-7. Copy the `HeSuVi` folder into the following location, overwriting what's there:
+7. Copy both the `HeSuVi` and `VSTPlugins` folders into the following location, overwriting everything that's there:
 
    ```
    %LOCALAPPDATA%\EqualizerAPO-XT\config\
    ```
 
-8. Select the profile in HeSuVi. Click the profile 2-3 times, as there is a known bug where volume settings sometimes aren't loaded properly.
+8. Add the LoudMax plugin (see [LoudMax Setup](#loudmax-setup)).
+9. Select the profile in HeSuVi. Click the profile 2-3 times, as there is a known bug where volume settings sometimes aren't loaded properly.
 
 ### Option B: Original EqualizerAPO (Updated HeSuVi Profiles v3.4)
 
 1. Download [**Updated HeSuVi Profiles v3.4**](https://github.com/SanguShellz/HeSuVi_Profiles/releases/tag/v3.4) and extract it.
-2. Place everything in the HeSuVi profile folder:
+2. Copy both the `HeSuVi` and `VSTPlugins` folders into the following location, overwriting everything that's there:
 
    ```
-   C:\Program Files\EqualizerAPO\config\HeSuVi\profile
+   C:\Program Files\EqualizerAPO\config\
    ```
 
-3. Select the profile in HeSuVi. Click the profile 2-3 times, as there is a known bug where volume settings sometimes aren't loaded properly.
+3. Add the LoudMax plugin (see [LoudMax Setup](#loudmax-setup)).
+4. Select the profile in HeSuVi. Click the profile 2-3 times, as there is a known bug where volume settings sometimes aren't loaded properly.
 
 > **Tip:** In HeSuVi, check the **Stereo** and **5.1** boxes under *Upmix Content* for best results.
 
 ## LoudMax Setup
 
-[LoudMax](https://loudmax.blogspot.com/) is included to prevent audio clipping, even if peak gain shows red. The plugin's official site is [loudmax.blogspot.com](https://loudmax.blogspot.com/).
+[LoudMax](https://loudmax.blogspot.com/) is included in the `VSTPlugins` folder to prevent audio clipping, even if peak gain shows red. The HeSuVi settings must be used with LoudMax loaded and **Out** set to **-0.5 dB**.
 
-- Set **Out** to **-0.5 dB** in LoudMax.
-- The HeSuVi settings must be used with the LoudMax plugin loaded in EqualizerAPO at -0.5 dB on "Out".
+Add it using **one** of the two methods below.
 
-### EqualizerAPO-XT: LoudMax VST3 configuration
+| | EqualizerAPO-XT (3.5) | EqualizerAPO (3.4) |
+|---|---|---|
+| Editor | `%LOCALAPPDATA%\EqualizerAPO-XT-x64-avx2\current\Editor.exe` | `C:\Program Files\EqualizerAPO\Editor.exe` |
+| Config file | `%LOCALAPPDATA%\EqualizerAPO-XT\config\config.txt` | `C:\Program Files\EqualizerAPO\config\config.txt` |
+| Plugin file | `LoudMax.vst3` | `LoudMax64.dll` |
 
-EqualizerAPO-XT supports LoudMax 1.47 VST3. Add the following line to `Config.txt`, replacing `Your-PC-Name-Here` with your Windows username:
+### Using the Editor
 
-```
-VSTPlugin: Library "C:\Users\Your-PC-Name-Here\AppData\Local\EqualizerAPO-XT\config\VSTPlugins\LoudMax.vst3" Thresh 1 Output 0.983333 "Fader Link" 0 "ISP Detection" 0 "Large GUI" 1
-```
+1. Open the Editor for your version.
+2. Add a **VST plugin** and select your plugin file from the `VSTPlugins` folder.
+3. Open the plugin panel, set **Out** to **-0.5 dB**, and save.
+
+### Manual Configuration
+
+1. Open the config file for your version.
+2. In the `VSTPlugins` folder, right-click your plugin file and select **Copy as path**. On Windows 10, hold **Shift** while right-clicking. The full path is required.
+3. Add the following line to `config.txt`:
+
+   ```
+   VSTPlugin: Library "add-path-here" Thresh 1 Output 0.983333 "Fader Link" 0 "ISP Detection" 0 "Large GUI" 1
+   ```
+
+4. Replace `"add-path-here"`, **including the quotes**, with the copied path (the copied path already has its own quotes).
+5. Save the file. Editing files under `Program Files` may require administrator permission.
+
+`Output 0.983333` sets **Out** to -0.5 dB.
 
 ## Important Note: Peak Gain
 
