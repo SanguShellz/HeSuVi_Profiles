@@ -23,11 +23,11 @@ The files were recorded with a Sound BlasterX G6 sound card, following the [HeSu
 
 ## Download
 
-Both versions are hosted in this repository, so no external file hosting is required:
+Both versions are hosted on this repository's [Releases](https://github.com/SanguShellz/HeSuVi_Profiles/releases) page, so no external file hosting is required:
 
-- **Updated HeSuVi Profiles v3.5** (EqualizerAPO-XT): download from this repository's **Releases** page.
-- **Updated HeSuVi Profiles v3.4** (original EqualizerAPO): available in this repository.
-- **Processed 7.1 Audio Tests** (recorded from the original apps, for A/B comparison): included in this repository.
+- [**Updated HeSuVi Profiles v3.5**](https://github.com/SanguShellz/HeSuVi_Profiles/releases/tag/v3.5) (EqualizerAPO-XT)
+- [**Updated HeSuVi Profiles v3.4**](https://github.com/SanguShellz/HeSuVi_Profiles/releases/tag/v3.4) (original EqualizerAPO)
+- **Processed 7.1 Audio Tests** (recorded from the original apps, for A/B comparison): included with the v3.4 release.
 
 > **Tip:** Disable HeSuVi before listening to the processed 7.1 tests.
 
@@ -48,7 +48,7 @@ Both versions are hosted in this repository, so no external file hosting is requ
 
 ### Option A: EqualizerAPO-XT (Updated HeSuVi Profiles v3.5)
 
-1. Download **Updated HeSuVi Profiles v3.5** from this repository's Releases page and extract it.
+1. Download [**Updated HeSuVi Profiles v3.5**](https://github.com/SanguShellz/HeSuVi_Profiles/releases/tag/v3.5) and extract it.
 2. Uninstall Peace Equalizer if installed.
 3. Uninstall older versions of EqualizerAPO.
 4. Install EqualizerAPO-XT.
@@ -64,7 +64,7 @@ Both versions are hosted in this repository, so no external file hosting is requ
 
 ### Option B: Original EqualizerAPO (Updated HeSuVi Profiles v3.4)
 
-1. Download **Updated HeSuVi Profiles v3.4** from this repository and extract it.
+1. Download [**Updated HeSuVi Profiles v3.4**](https://github.com/SanguShellz/HeSuVi_Profiles/releases/tag/v3.4) and extract it.
 2. Place everything in the HeSuVi profile folder:
 
    ```
@@ -102,7 +102,7 @@ The recording method followed the tutorial above, using all the exact same sampl
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+See [CHANGELOG.md](https://github.com/SanguShellz/HeSuVi_Profiles/blob/main/CHANGELOG.md) for version history.
 
 ## Support
 
